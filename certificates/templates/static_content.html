@@ -1,0 +1,17 @@
+<%!
+## Dummy static_content.html file for local simulation
+%>
+
+<%def name="css(group)">
+    <!-- Simulated CSS group: ${group} -->
+    <link rel="stylesheet" href="/static/css/${group}.css">
+</%def>
+
+<%def name="js(group)">
+    <!-- Simulated JS group: ${group} -->
+    <script src="/static/js/${group}.js"></script>
+</%def>
+
+<%def name="get_value(key, default)">
+    ${default}
+</%def>

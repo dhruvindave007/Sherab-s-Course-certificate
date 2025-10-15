@@ -1,0 +1,29 @@
+<%page expression_filter="h"/>
+<%inherit file="accomplishment-base.html" />
+<%! from django.utils.translation import gettext as _ %>
+
+<head>
+    <meta charset="utf-8">
+    <title>${getattr(context, 'page_title', 'Certificate')}</title>
+
+    <!-- Load Open edX-like CSS -->
+    <link rel="stylesheet" type="text/css" href="/static/css/main-ltr.css" />
+
+    <!-- Optional RTL -->
+    <%!
+        # You can also check if direction == rtl in context
+    %>
+</head>
+
+% if user.is_authenticated and user.id == int(accomplishment_user_id):
+<%include file="_accomplishment-banner.html" />
+% endif
+<%include file="_accomplishment-introduction.html" />
+
+<%include file="_accomplishment-rendering.html" />
+<div class="wrapper-about">
+    <aside role="complementary" class="about" aria-label=${_("About {platform_name} Certificates").format(platform_name=settings.PLATFORM_NAME)}>
+        <%include file="_about-edx.html" />
+        <%include file="_about-accomplishments.html" />
+    </aside>
+</div>
