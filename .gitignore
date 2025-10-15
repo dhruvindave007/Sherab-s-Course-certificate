@@ -1,0 +1,46 @@
+# Byte-compiled / optimized / compiled files
+*.pyc
+__pycache__/
+*.so
+*.egg
+*.egg-info/
+
+# Virtual environment
+.env/
+.venv/
+venv/
+env/
+
+# Database files
+db.sqlite3
+*.sql
+*.log
+
+# Media and Static files (if served locally and not committed to Git)
+# Depending on your deployment strategy, you might want to version control static files.
+# If you are collecting static files to a 'staticfiles' directory, you might ignore that too.
+media/
+static/
+staticfiles/
+
+# Configuration files
+local_settings.py  # Contains sensitive local settings
+.DS_Store          # macOS specific
+Thumbs.db          # Windows specific
+
+# IDE-specific files
+.idea/             # PyCharm
+.vscode/           # VS Code
+*.iml              # IntelliJ IDEA
+
+# Coverage reports
+.coverage
+.tox/
+.eggs/
+
+# Django-specific files
+*.pot             # Portable Object Template files for internationalization
+
+# Other temporary or generated files
+*.zip
+*.tar.gz
