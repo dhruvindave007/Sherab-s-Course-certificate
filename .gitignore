@@ -20,7 +20,6 @@ db.sqlite3
 # Depending on your deployment strategy, you might want to version control static files.
 # If you are collecting static files to a 'staticfiles' directory, you might ignore that too.
 media/
-static/
 staticfiles/
 
 # Configuration files

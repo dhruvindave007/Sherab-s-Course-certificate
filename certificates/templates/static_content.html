@@ -1,5 +1,6 @@
 <%!
 ## Dummy static_content.html file for local simulation
+from django.templatetags.static import static as django_static
 %>
 
 <%def name="css(group)">
@@ -10,6 +11,10 @@
 <%def name="js(group)">
     <!-- Simulated JS group: ${group} -->
     <script src="/static/js/${group}.js"></script>
+</%def>
+
+<%def name="url(path)">
+${django_static(path).replace('\r', '').replace('\n', '').strip()}
 </%def>
 
 <%def name="get_value(key, default)">

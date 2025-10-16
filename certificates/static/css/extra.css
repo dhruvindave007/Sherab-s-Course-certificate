@@ -1,0 +1,5 @@
+/* Add additional css here */
+
+.layout-accomplishment .accomplishment-signatories .signatory .signatory-signature {
+  display: block !important;
+}

@@ -130,4 +130,3 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 PLATFORM_NAME = "Simulated edX"
-GOOGLE_ANALYTICS_4_ID = "G-XXXXXXXXXX"
