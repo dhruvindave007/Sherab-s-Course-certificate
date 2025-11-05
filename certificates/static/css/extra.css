@@ -1,5 +1,420 @@
-/* Add additional css here */
+@media print {
+  @page {
+    margin: 0; /* Removes printer margins */
 
-.layout-accomplishment .accomplishment-signatories .signatory .signatory-signature {
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+  .accomplishment-rendering {
+    height: 100% !important; 
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding-bottom: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .accomplishment-rendering .accomplishment-orgs {
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+  }
+  
+
+  
+  body {
+    margin: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  
+  /* Set bottom metadata position more aggressively to prevent print shifting */
+  .wrapper-accomplishment-metadata {
+    bottom: .9rem !important;
+  }
+}
+
+
+.accomplishment-rendering,
+.accomplishment-rendering * {
+  font-family: "Open Sans", Helvetica, Arial, sans-serif !important;
+}
+
+
+.accomplishment-rendering {
+  margin-top: 0 !important;
+  position: relative;
+  padding-left: 28%;
+  padding-right: 3rem;
+  padding-bottom: 0rem;
+  /* Reduced height to a safer value for screen rendering (was 800px) */
+  height: 850px; 
+  background: #fff;
+  z-index: 0;
+}
+
+
+
+/* Orange panel + bubble + white notch */
+.accomplishment-rendering::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    url("/static/certificates/images/1.png"),
+    radial-gradient(circle 110px at calc(35% - 60px) calc(100% + 120px), transparent 100%),
+    linear-gradient(#F36F2A,#F36F2A);
+  background-position: 22px 22px, left bottom, left top;
+  background-size: 64px 64px, 220px 220px, 35% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Floral over orange (slight bleed) */
+.accomplishment-rendering::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 40%;
+  background: url("/static/certificates/images/3.png") no-repeat 3% 56%/106% auto;
+  opacity: .9;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Crest (2.png) above heading */
+.accomplishment-rendering .accomplishment-type {
+  text-align: center;
+}
+
+.accomplishment-rendering .accomplishment-type-symbol,
+.accomplishment-rendering .accomplishment-type-logo {
   display: block !important;
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto .4rem;
+  z-index: 3;
+}
+
+.accomplishment-rendering .accomplishment-type-symbol img,
+.accomplishment-rendering .accomplishment-type-logo img {
+  visibility: hidden !important;
+  width: 100%;
+  height: 100%;
+}
+
+.accomplishment-rendering .accomplishment-type-symbol::after,
+.accomplishment-rendering .accomplishment-type-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/static/certificates/images/2.png") center/contain no-repeat;
+  z-index: 4;
+}
+
+/* Heading */
+.accomplishment-rendering .accomplishment-type-label {
+  display: block;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .5rem;
+  font-size: 2.45rem;
+  color: #13202B;
+}
+
+.accomplishment-rendering .accomplishment-type-label::after {
+  content: "OF COMPLETION";
+  display: block;
+  margin-top: .35rem;
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: #C9A24D;
+}
+
+/* Presented to */
+.accomplishment-rendering .accomplishment-statement {
+  text-align: center;
+  display: block;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.accomplishment-rendering .accomplishment-statement::before {
+  content: "PROUDLY PRESENTED TO";
+  display: block;
+  font-size: .76rem;
+  letter-spacing: .20em;
+  color: #6B6F76;
+  margin-bottom: 0 !important;
+
+}
+
+/* Recipient name */
+.accomplishment-rendering .accomplishment-recipient.emphasized {
+  display: block;
+  position: relative;
+  text-align: center;
+  font-weight: 300;
+  color: #1C2A35;
+  margin: 0 auto .9rem;
+  font-size: 4rem;
+  letter-spacing: .015em;
+  border: 0;
+  padding: 0;
+}
+
+.accomplishment-rendering .accomplishment-recipient.emphasized::after {
+  content: "";
+  display: block;
+  border-top: 1px dotted rgba(0, 0, 0, .28);
+  margin-top: .35rem;
+}
+
+/* Body */
+.accomplishment-rendering .accomplishment-summary.copy-lead,
+.accomplishment-rendering .accomplishment-course.hd-1.emphasized,
+.accomplishment-rendering .accomplishment-statement-detail.copy-lead {
+  max-width: 74%;
+  margin: .45rem auto;
+  text-align: center;
+}
+
+.accomplishment-rendering .accomplishment-summary.copy-lead {
+  color: #2B3945;
+  line-height: 1.55;
+  font-size: 1rem;
+}
+
+.accomplishment-rendering .accomplishment-course.hd-1.emphasized {
+  font-size: .96rem;
+  font-weight: 700;
+}
+
+.accomplishment-rendering .accomplishment-statement-detail.copy-lead {
+  font-size: .97rem;
+  color: #2C3944;
+}
+
+/* Signatures */
+.accomplishment-rendering .accomplishment-signatories {
+  margin-top: 2.2rem;
+  text-align: center;
+}
+
+.accomplishment-rendering .accomplishment-signatories::before {
+  content: none;
+  position: absolute;
+}
+
+.accomplishment-rendering .list-signatories {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  position: relative;
+  padding-left: 5rem;
+}
+
+.accomplishment-rendering .signatory {
+  position: relative;
+  padding: 0 0 1rem;
+  width: 100%;
+  text-align: center;
+
+}
+
+.accomplishment-rendering .signatory::before,
+.accomplishment-rendering .signatory::after {
+  content: none !important;
+}
+
+.accomplishment-rendering .signatory .signatory-signature {
+  display: block !important;
+  width: auto;
+  margin: 0 auto .5rem;
+}
+
+.accomplishment-rendering .signatory .signatory-name {
+  position: relative;
+  padding-top: .6rem;
+  font-size: .9rem;
+}
+
+.accomplishment-rendering .signatory .signatory-name::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 75%;
+  transform: translateX(-50%);
+  border-top: 1px solid rgba(0, 0, 0, .25);
+}
+
+/* Bottom band: use .accomplishment-orgs, hide logos */
+.accomplishment-rendering .accomplishment-orgs {
+  position: relative;
+  min-height: 86px; /* Retained for screen layout spacing */
+  padding: 6px 5rem 3px 0;
+  margin-bottom: 0;
+  display: flex;
+  overflow: visible;
+  justify-content: center;
+}
+
+.accomplishment-rendering .accomplishment-orgs .wrapper-orgs,
+.accomplishment-rendering .accomplishment-orgs .organization-logo {
+  display: none !important;
+}
+
+/* Anchor for absolute metadata placement */
+.accomplishment {
+  position: relative;
+}
+
+/* Move metadata into bottom band */
+.wrapper-accomplishment-metadata {
+  position: absolute !important;
+  left: 38% !important;
+  bottom: .9rem !important;
+  background: transparent !important;
+  width: auto !important;
+  max-width: none !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+  pointer-events: none;
+  text-size-adjust: 0.1rem;
+}
+
+.wrapper-accomplishment-metadata .accomplishment-metadata-title,
+.wrapper-accomplishment-metadata .accomplishment-recipient {
+  display: none !important;
+}
+
+.wrapper-accomplishment-metadata .wrapper-metadata {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 100%;
+}
+
+/* Left: VERIFIED CERTIFICATE + Issued <date> */
+.wrapper-accomplishment-metadata .accomplishment-date {
+  grid-column: 1;
+  justify-self: start;
+  text-align: left;
+}
+
+
+.wrapper-accomplishment-metadata .accomplishment-date .label {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: #6B6F76;
+  font-size: .72rem;
+  white-space: nowrap;
+}
+
+.wrapper-accomplishment-metadata .accomplishment-date .value {
+  margin: 0;
+  font-weight: 600;
+  color: #1B2833;
+  font-size: .95rem;
+  white-space: nowrap;
+}
+
+.wrapper-accomplishment-metadata{
+  margin-left: 1 rem;
+}
+
+
+/* Right: VALID CERTIFICATE ID + value */
+.wrapper-accomplishment-metadata .accomplishment-id {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+  text-align: left;
+}
+
+.wrapper-accomplishment-metadata .accomplishment-id .label {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: #6B6F76;
+  font-size: .72rem;
+  white-space: nowrap;
+}
+
+
+.wrapper-accomplishment-metadata .accomplishment-id .value {
+  font-weight: 600;
+  color: #1B2833;
+  font-size: .95rem;
+  white-space: nowrap;
+}
+
+.layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata{
+  width: auto !important;
+  margin-left: 6rem;
+  padding: 0;
+
+}
+
+.accomplishment-rendering .accomplishment-statement,
+.accomplishment-rendering .accomplishment-signatories {
+  border: transparent !important;
+}
+ 
+.accomplishment-rendering .accomplishment-statement{
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  padding-left: 7.3rem !important;
+}
+
+.accomplishment-rendering .list-signatories ::before{
+  padding-top: 0px;
+}
+.accomplishment-rendering .accomplishment-statement::before{
+  margin-bottom: 0 !important;
+  margin-top: 0px;
+  margin-left: .6rem !important;
+}
+.layout-accomplishment.certificate-honor .accomplishment-rendering .accomplishment-type{
+  margin-bottom:6px !important;
+  margin-left: 4rem !important;
+}
+.certificate .accomplishment-rendering .accomplishment-statement-lead{
+  margin: 0px !important;
+}
+.accomplishment-rendering .accomplishment-statement-detail.copy-lead{
+  margin-top: 33px !important;
+}
+
+@media print {
+  .accomplishment-rendering .accomplishment-signatories {
+    padding-bottom: 2rem !important;
+  }
+
+
+
+.layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata{
+  width: auto !important;
+  margin-left: 4.5rem;
+}
+
+.layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata .metadata:last-child 
+{  padding-left: 1rem;
+}
+
+.layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata .metadata{
+  padding-left: 11rem;
+}
+
+
 }
