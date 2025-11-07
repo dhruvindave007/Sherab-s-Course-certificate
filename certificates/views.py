@@ -15,27 +15,27 @@ def render_valid_certificate(request):
         {
             "certificate": None,
             "id": 969449897,
-            "name": "Person 1",
+            "name": "A very big name for a person 1",
             "organization": f"{organization}",
             "signature_image_path": "certificates/images/signature1.png",
             "title": "Title",
         },
-        # {
-        #     "certificate": None,
-        #     "id": 969449898,
-        #     "name": "Person 1",
-        #     "organization": f"{organization}",
-        #     "signature_image_path": "certificates/images/signature1.png",
-        #     "title": "Title",
-        # },
-        # {
-        #     "certificate": None,
-        #     "id": 969449899,
-        #     "name": "Person 1",
-        #     "organization": f"{organization}",
-        #     "signature_image_path": "certificates/images/signature1.png",
-        #     "title": "Title",
-        # },
+        {
+            "certificate": None,
+            "id": 969449898,
+            "name": "A very big name for a person 2",
+            "organization": f"{organization}",
+            "signature_image_path": "certificates/images/signature2.png",
+            "title": "Title",
+        },
+        {
+            "certificate": None,
+            "id": 969449899,
+            "name": "A very big name for a person 3",
+            "organization": f"{organization}",
+            "signature_image_path": "certificates/images/signature3.png",
+            "title": "Title",
+        },
     ]
 
     context = {

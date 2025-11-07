@@ -1,45 +1,118 @@
+/* set the font in this css file */
+
+@font-face {
+  font-family: 'FontAwesome';
+  src: url('certificates/static/fonts/Font-Awesome-4.6.3/fonts/fontawesome-webfont.eot');
+  src: url('certificates/static/fonts/Font-Awesome-4.6.3/fonts/fontawesome-webfont.woff2') format('woff2'),
+    url('certificates/static/fonts/Font-Awesome-4.6.3/fonts/fontawesome-webfont.woff') format('woff'),
+    url('certificates/static/fonts/Font-Awesome-4.6.3/fonts/fontawesome-webfont.ttf') format('truetype'),
+    url('certificates/static/fonts/Font-Awesome-4.6.3/fonts/fontawesome-webfont.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Font Awesome base class */
+.fa {
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 @media print {
   @page {
-    margin: 0; /* Removes printer margins */
-
+    margin: None;
+    /* only single page */
   }
 
-  html, body {
-    margin: 0;
+  /* A4 size body */
+  html,
+  body {
     padding: 0;
-    height: 100%;
+    height: 100mm;
+    width: 100%;
+    margin: 0 !important;
+    padding-bottom: 0 !important;
   }
+
+
   .accomplishment-rendering {
-    height: 100% !important; 
+    height: 100% !important;
     min-height: 0 !important;
     margin: 0 !important;
     padding-bottom: 0 !important;
     box-sizing: border-box !important;
+    overflow: hidden !important;
   }
+
   .accomplishment-rendering .accomplishment-orgs {
     min-height: 0 !important;
     padding: 0 !important;
     margin: 0 !important;
     border: none !important;
   }
-  
 
-  
-  body {
+
+  .wrapper-accomplishment-metadata .accomplishment-date {
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 0 !important;
     margin: 0 !important;
-    padding-bottom: 0 !important;
+    padding: 0rem 0rem !important;
+    width: auto !important;
+    text-align: left !important;
+    border-top: none !important;
+    border: none !important;
   }
-  
-  /* Set bottom metadata position more aggressively to prevent print shifting */
-  .wrapper-accomplishment-metadata {
-    bottom: .9rem !important;
+
+  .wrapper-accomplishment-metadata .accomplishment-date .label {
+    display: block !important;
+    visibility: visible !important;
+    color: #6B6F76 !important;
+    text-align: left !important;
+    border: none !important;
   }
+
+  .accomplishment-rendering .accomplishment-signatories {
+    padding-bottom: 2rem !important;
+    margin-bottom: 4.5rem !important;
+    border: none !important;
+  }
+
+  .layout-accomplishment .accomplishment-rendering {
+    border: none !important;
+    overflow:hidden !important;
+  }
+
+  .layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata {
+    width: auto !important;
+    margin-left: 4.5rem;
+    border: none !important;
+  }
+
+  .layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata .metadata:last-child {
+    padding-left: 1rem;
+    border: none !important;
+  }
+
+  .layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata .metadata {
+    padding-left: 11rem;
+    border: none !important;
+  }
+
+  .accomplishment-rendering .wrapper-statement-and-signatories {
+    border: none !important;
+  }
+
 }
+
 
 
 .accomplishment-rendering,
 .accomplishment-rendering * {
-  font-family: "Open Sans", Helvetica, Arial, sans-serif !important;
+  font-family: "FontAwesome", "Open Sans", Helvetica, Arial, sans-serif !important;
 }
 
 
@@ -50,7 +123,7 @@
   padding-right: 3rem;
   padding-bottom: 0rem;
   /* Reduced height to a safer value for screen rendering (was 800px) */
-  height: 850px; 
+  height: 850px;
   background: #fff;
   z-index: 0;
 }
@@ -67,7 +140,7 @@
   background-image:
     url("/static/certificates/images/1.png"),
     radial-gradient(circle 110px at calc(35% - 60px) calc(100% + 120px), transparent 100%),
-    linear-gradient(#F36F2A,#F36F2A);
+    linear-gradient(#F36F2A, #F36F2A);
   background-position: 22px 22px, left bottom, left top;
   background-size: 64px 64px, 220px 220px, 35% 100%;
   background-repeat: no-repeat;
@@ -216,7 +289,7 @@
 .accomplishment-rendering .list-signatories {
   display: flex;
   justify-content: center;
-  gap: 2rem;
+  gap: 0.5rem;
   position: relative;
   padding-left: 5rem;
 }
@@ -224,7 +297,7 @@
 .accomplishment-rendering .signatory {
   position: relative;
   padding: 0 0 1rem;
-  width: 100%;
+  width: 50%;
   text-align: center;
 
 }
@@ -259,7 +332,8 @@
 /* Bottom band: use .accomplishment-orgs, hide logos */
 .accomplishment-rendering .accomplishment-orgs {
   position: relative;
-  min-height: 86px; /* Retained for screen layout spacing */
+  min-height: 86px;
+  /* Retained for screen layout spacing */
   padding: 6px 5rem 3px 0;
   margin-bottom: 0;
   display: flex;
@@ -304,11 +378,13 @@
   width: 100%;
 }
 
+
 /* Left: VERIFIED CERTIFICATE + Issued <date> */
 .wrapper-accomplishment-metadata .accomplishment-date {
   grid-column: 1;
   justify-self: start;
   text-align: left;
+  border-top: none !important;
 }
 
 
@@ -329,7 +405,7 @@
   white-space: nowrap;
 }
 
-.wrapper-accomplishment-metadata{
+.wrapper-accomplishment-metadata {
   margin-left: 1 rem;
 }
 
@@ -359,7 +435,7 @@
   white-space: nowrap;
 }
 
-.layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata{
+.layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata {
   width: auto !important;
   margin-left: 6rem;
   padding: 0;
@@ -370,51 +446,264 @@
 .accomplishment-rendering .accomplishment-signatories {
   border: transparent !important;
 }
- 
-.accomplishment-rendering .accomplishment-statement{
+
+.accomplishment-rendering .accomplishment-statement {
   margin-bottom: 0 !important;
   padding-bottom: 0 !important;
   padding-left: 7.3rem !important;
 }
 
-.accomplishment-rendering .list-signatories ::before{
+.accomplishment-rendering .list-signatories ::before {
   padding-top: 0px;
 }
-.accomplishment-rendering .accomplishment-statement::before{
+
+.accomplishment-rendering .accomplishment-statement::before {
   margin-bottom: 0 !important;
   margin-top: 0px;
   margin-left: .6rem !important;
 }
-.layout-accomplishment.certificate-honor .accomplishment-rendering .accomplishment-type{
-  margin-bottom:6px !important;
+
+.layout-accomplishment.certificate-honor .accomplishment-rendering .accomplishment-type {
+  margin-bottom: 6px !important;
   margin-left: 4rem !important;
 }
-.certificate .accomplishment-rendering .accomplishment-statement-lead{
+
+.certificate .accomplishment-rendering .accomplishment-statement-lead {
   margin: 0px !important;
 }
-.accomplishment-rendering .accomplishment-statement-detail.copy-lead{
+
+.accomplishment-rendering .accomplishment-statement-detail.copy-lead {
   margin-top: 33px !important;
 }
 
 @media print {
-  .accomplishment-rendering .accomplishment-signatories {
-    padding-bottom: 2rem !important;
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  html, body {
+    width: 297mm;
+    height: 210mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .certificate .accomplishment-rendering .wrapper-statement-and-signatories {
+    border-bottom: none !important;
+  }
+
+  /* Show only the certificate area */
+  .accomplishment-rendering {
+    display: block !important;
+    width: 297mm !important;
+    height: 210mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    background: #fff !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: cover !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  /* Keep visible parents (don’t hide them this time) */
+  .layout-accomplishment,
+  .wrapper-accomplishment-rendering,
+  .accomplishment {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+ 
+
+  /* Clean bottom band */
+  .accomplishment-rendering .accomplishment-orgs,
+  .accomplishment-rendering .wrapper-statement-and-signatories {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    min-height: 0 !important;
+  }
+
+  /* Adjust metadata at bottom */
+  .wrapper-accomplishment-metadata {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 5mm !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 15mm !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+
+  /* page & root cleanup */
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 297mm;
+    height: 210mm;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background: #fff !important;
+  }
+
+  /* certificate container: full A4 area, keep bg on left */
+  .accomplishment-rendering {
+    display: block !important;
+    position: relative !important;
+    width: 297mm !important;
+    height: 210mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;                 /* REMOVE padding-left used on screen */
+    box-sizing: border-box !important;
+    background: linear-gradient(#F36F2A, #F36F2A) left top / 40% 100% no-repeat,
+                url("/static/certificates/images/1.png") 22px 22px / 64px 64px no-repeat,
+                url("/static/certificates/images/3.png") left top / 40% 100% no-repeat;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    box-shadow: none !important;
+    border: none !important;
   }
 
 
 
-.layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata{
+  /* center the readable/text column and constrain its width so it doesn't overlap left art */
+  .accomplishment-rendering .print-content {
+    /* create a wrapper around your textual content in HTML, or apply to existing elements */
+    max-width: 58% !important;         /* width of text area on the right; adjust 58% -> 60% etc */
+    margin: 12mm auto 0 auto !important; /* centers the text column vertically a bit from top */
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    z-index: 2 !important;             /* ensure text sits above background art */
+    text-align: center !important;
+  }
+
+  /* If you don't have .print-content wrapper, the selectors below will restrict main pieces */
+  .accomplishment-rendering .accomplishment-type,
+  .accomplishment-rendering .accomplishment-statement,
+  .accomplishment-rendering .accomplishment-recipient,
+  .accomplishment-rendering .accomplishment-summary,
+  .accomplishment-rendering .accomplishment-signatories {
+    max-width: 75% !important;
+    margin-left: 13rem !important;
+    margin-right: auto !important;
+    padding-left: 1rem !important;
+    position: relative !important;
+    z-index: 2 !important;
+    font-size: 1.1rem !important;
+  }
+  .accomplishment-rendering .accomplishment-recipient.emphasized{
+    font-size: 5rem !important;
+  }
+  .accomplishment-rendering .accomplishment-statement-detail.copy-lead,
+  .accomplishment-rendering .accomplishment-course.hd-1.emphasized{
+    position: relative !important;
+    margin-left: 13rem !important;
+    z-index: 2 !important;
+    font-size: 1.1rem !important;
+    margin-top: 0.5rem !important;
+  }
+
+
+  .layout-accomplishment.certificate-honor .accomplishment-rendering .accomplishment-type{
+    margin-left: 25rem !important;
+    margin-top: 1rem !important;
+  }
+
+  .accomplishment-rendering .accomplishment-statement::before {
+    margin-left: 16rem !important;
+  }
+  .layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata {
+    margin-left: 6rem;
+  }
+  .layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata .metadata:last-child {
+    padding-left: 100rem;
+  }
+  .layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata .metadata {
+    padding-left: 11rem;
+  }
+  
+
+  /* metadata at bottom - make sure it fits inside page edge */
+  .wrapper-accomplishment-metadata {
+    position: absolute !important;
+    left: 15mm !important;
+    right: 15mm !important;
+    bottom: 6mm !important;
+    width: auto !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    z-index: 3 !important;
+  }
+
+  /* hide unrelated site chrome */
+  .wrapper-introduction,
+  .wrapper-about,
+  .wrapper-footer,
+  .wrapper-banner,
+  .header-app,
+  .divider,
+  .wrapper-content {
+    display: none !important;
+  }
+
+  /* ensure children don't force extra height */
+  .accomplishment-rendering * {
+    box-sizing: border-box !important;
+    max-height: none !important;
+  }
+  .layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata {
+    padding-left: 30rem !important;
+    color: #F36F2A;
+  }
+
+  .wrapper-accomplishment-metadata .accomplishment-date{
+    left: 40% !important;
+  }
+  .wrapper-accomplishment-metadata .accomplishment-id{
+    right: 1mm !important;   /* distance from right edge */
+    bottom: 6mm !important;
+  }
+
+
+}
+
+.accomplishment-rendering .accomplishment-signatories {
+  margin-top: 1rem !important;        /* push signatures lower (tweak if you need more) */
+  margin-bottom: 0 !important;
+  position: relative !important;
+  z-index: 2;
+}
+
+
+.accomplishment-rendering .list-signatories {
+  gap: 3.2rem !important;               
+  justify-content: center !important;
+  max-width: 70% !important;            
+  margin: 0 auto !important;
+  padding-left: 14rem !important;
+  z-index: 2;
+}
+
+/* keep each signatory compact and centered */
+.accomplishment-rendering .signatory {
   width: auto !important;
-  margin-left: 4.5rem;
-}
-
-.layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata .metadata:last-child 
-{  padding-left: 1rem;
-}
-
-.layout-accomplishment .wrapper-accomplishment-metadata .wrapper-metadata .metadata{
-  padding-left: 11rem;
-}
-
-
+  min-width: 6.5rem !important;
+  padding: 0 !important;
+  text-align: center !important;
 }
